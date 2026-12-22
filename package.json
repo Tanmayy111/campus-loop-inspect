@@ -1,0 +1,13 @@
+{
+  "name": "campus-loop-swiggy-mcp-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Campus Loop prototype with Swiggy MCP OAuth and rule-based recommendations.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

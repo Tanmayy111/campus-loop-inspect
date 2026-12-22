@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fc8019" />
+    <title>Campus Loop | Swiggy MCP prototype</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <button class="location" aria-label="Campus location"><span class="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12A7 7 0 1 0 5 9c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/></svg></span><span><b>IET-DAVV Hostel</b><small>Indore · Gate 2</small></span><span class="chevron">⌄</span></button>
+        <button id="connectButton" class="connect-button">Connect Swiggy MCP</button>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">SWIGGY STUDENT PILOT · SIMULATED APP LAYER</p>
+          <h1>Tomorrow’s tiffin,<br><em>picked tonight.</em></h1>
+          <p class="muted">A weekly meal loop for hostel students: one tap now, a fixed-window meal tomorrow.</p>
+        </div>
+        <div class="mascot" aria-hidden="true"><span>✦</span><div class="bowl">◒</div><small>9 PM pick</small></div>
+      </section>
+
+      <section class="pack-card">
+        <div class="pass-top"><span class="pass-mark">S</span><span><p class="eyebrow">CAMPUS LOOP PASS</p><small>MON–SAT · IET-DAVV</small></span><span class="pass-state">ACTIVE</span></div>
+        <div class="pass-main"><div><h2><span id="credits">6</span> credits remaining</h2><p class="pack-note">Pick before 10 PM. Skip once, no questions asked.</p></div><div class="week-dots" aria-label="Weekly meal credits"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="progress-group"><span id="progressText">0 / 6 meals chosen</span><div class="progress-track"><i id="progressBar"></i></div></div>
+      </section>
+
+      <section class="section-heading"><div><p class="eyebrow">FOR TOMORROW · 12:30–1:00 PM</p><h2>Pick your lunch</h2></div><button id="rulesButton" class="text-button">Why these?</button></section>
+      <section id="picks" class="meal-grid" aria-live="polite"></section>
+
+      <section id="checkout" class="checkout-card hidden" aria-live="polite"></section>
+
+      <section class="section-heading second"><div><p class="eyebrow">MCP CONNECTION</p><h2>Real Swiggy discovery</h2></div><span id="mcpStatus" class="status-pill">Not connected</span></section>
+      <section class="mcp-card">
+        <div class="mcp-icon">⌁</div>
+        <div><b>Food + Dineout, via MCP</b><p>Connect securely with your Swiggy account. No API key and no LLM are used.</p></div>
+        <button id="liveFoodButton" class="outline-button">Search live Food</button>
+      </section>
+      <section id="foodResults" class="results hidden"></section>
+
+      <section class="forecast-card">
+        <div class="forecast-top"><span class="provider-avatar">KM</span><div><p class="eyebrow">KAKI'S HOME KITCHEN · PROVIDER VIEW</p><h2>Tomorrow’s prep is sorted.</h2></div><span class="forecast-status">CUT-OFF 10 PM</span></div>
+        <div class="forecast-body"><div class="forecast-art"><span>47</span><small>confirmed meals</small></div><div class="forecast-copy"><p>One planned gate drop at 12:30 PM. Batch cooking cuts provider waste and delivery waiting.</p><div class="forecast-tags"><span>21 Dal Tadka</span><span>15 Paneer</span><span>11 Pulao</span></div><button id="providerButton" class="text-button">View tomorrow’s forecast →</button></div></div>
+      </section>
+
+      <section class="sunday-card">
+        <div class="reward-head"><div><p class="eyebrow">WEEKEND LOOP REWARD · SIMULATED</p><h2 id="sundayHeading">Finish 5 meals. Pick a Sunday perk.</h2><p id="sundayCopy">One completed week unlocks one benefit across Swiggy.</p></div><span class="reward-lock">✦</span></div>
+        <div class="reward-options"><span><b>FOOD</b> ₹75 off</span><span><b>DINEOUT</b> up to 15%</span><span><b>INSTAMART</b> free delivery</span></div>
+        <button id="dineoutButton" class="light-button">Explore weekend rewards <span>→</span></button>
+      </section>
+      <section id="dineoutResults" class="results hidden"></section>
+
+      <p class="prototype-note">Prototype only. Campus Loop credits, personalisation, providers and rewards are simulated. Food and Dineout searches use Swiggy MCP after sign-in.</p>
+    </main>
+
+    <div id="toast" class="toast" role="status"></div>
+    <dialog id="rulesDialog" class="dialog">
+      <button class="close-dialog" data-close="rulesDialog">×</button>
+      <p class="eyebrow">NO LLM · EXPLAINABLE RULES</p><h2>The Campus Concierge picks three lanes.</h2>
+      <ol><li><b>Your usual:</b> familiar, filling choice.</li><li><b>Something new:</b> a different cuisine, still vegetarian and within budget.</li><li><b>Light & budget:</b> a lower-price option for busy or low-appetite days.</li></ol>
+      <p>Your choice becomes an input for the next suggestion. It is stored only in this browser for the demo.</p>
+    </dialog>
+    <dialog id="providerDialog" class="dialog provider-dialog">
+      <button class="close-dialog" data-close="providerDialog">×</button>
+      <p class="eyebrow">SIMULATED PROVIDER CONSOLE</p><h2>Tuesday · Lunch batch</h2>
+      <div class="forecast-number"><b>47</b><span>confirmed meals<br>before 10 PM cutoff</span></div>
+      <div class="forecast-row"><span>Dal Tadka + rotis</span><b>21</b></div><div class="forecast-row"><span>Paneer Bhurji + rice</span><b>15</b></div><div class="forecast-row"><span>Veg pulao + raita</span><b>11</b></div>
+      <p class="dialog-foot">Fixed 12:30–1:00 PM window · IET-DAVV Gate 2 · one batched drop</p>
+    </dialog>
+    <script src="/app.js"></script>
+  </body>
+</html>
